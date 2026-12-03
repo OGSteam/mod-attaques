@@ -163,7 +163,10 @@ function attack_rc($rapport)
 
     //On regarde dans les coordonnées de l'espace personnel du joueur qui insère les données via le plugin si il fait partie des attaquants et/ou des défenseurs
     $log->debug('Attaques::attack_rc: user_id', ['id' => $xtense_user_data['id'] ?? 'NULL']);
-    $query = "SELECT CONCAT(`galaxy`, ':', `system`, ':', `row`) FROM " . TABLE_USER_BUILDING . " WHERE `last_update_user_id` = '" . (int)$xtense_user_data['id'] . "'";
+    $query = "SELECT CONCAT(position.`galaxy`, ':', position.`system`, ':', position.`row`)"
+        . " FROM " . TABLE_USER_BUILDING . " object"
+        . " INNER JOIN " . TABLE_GAME_POSITION . " position ON position.`id` = object.`position_id`"
+        . " WHERE object.`player_id` = " . (int)$xtense_user_data['player_id'];
     $result = $db->sql_query($query);
     $coordinates = array();
     while ($coordinate = $db->sql_fetch_row($result)) {
