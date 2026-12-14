@@ -1,5 +1,6 @@
 {
     "name" : "ogsteam/mod-attaques",
+    "version": "2.3.0",
     "description" : "OGSpy module that helps you to manage Combat Reports",
     "type" : "ogspy-mod",
     "keywords" : [ "ogspy" ],
@@ -25,7 +26,6 @@
                 "link": "index.php",
                 "active": true,
                 "admin_only": false,
-                "version": "2.3.0",
                 "requires_ogspy": "4.1.0"
             }
     },
