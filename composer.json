@@ -1,6 +1,5 @@
 {
     "name" : "ogsteam/mod-attaques",
-    "version" : "2.0.4",
     "description" : "OGSpy module that helps you to manage Combat Reports",
     "type" : "ogspy-mod",
     "keywords" : [ "ogspy" ],
@@ -14,20 +13,21 @@
         }
     ],
     "require" : {
-        "php" : ">=7.0.0",
-        "ogsteam/ogspy" : ">=3.3.6"
+        "php" : ">=8.3",
+        "ogsteam/ogspy" : ">=4.1.0"
     },
     "extra" : {
-            "install_script": "install.php",
-            "update_script": "update.php",
-            "uninstall_script": "uninstall.php",
-            "mod_title": "Gestion des attaques",
-            "menu_title" : "Attaques",
-            "action_name" : "attaques",
-            "folder_name" : "attaques",
-            "action_file" : "index.php",
-            "active" : true,
-            "admin" : false
+            "ogspy": {
+                "title": "Gestion des attaques",
+                "menu": "Attaques",
+                "action": "attaques",
+                "root": "attaques",
+                "link": "index.php",
+                "active": true,
+                "admin_only": false,
+                "version": "2.3.1",
+                "requires_ogspy": "4.1.0"
+            }
     },
     "homepage" : "https://github.com/ogsteam/mod-attaques",
     "support": {
